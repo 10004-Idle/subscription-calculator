@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 4대보험·월급 공제 비교 계산기 — 2026년보다 얼마 더 떼일까?</title>
+<meta name="description" content="월 보수를 입력하면 2026년과 2027년 근로자 부담 4대보험 공제액 차이를 계산합니다. 소득세 제외, 입력값은 브라우저 밖으로 전송되지 않습니다.">
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f5;--card:#fff;--text:#1c1c1a;--muted:#66665f;--line:#e3e3dc;--accent:#2563eb;--warn:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#171716;--card:#22221f;--text:#f2f2ec;--muted:#a8a89e;--line:#3a3a35;--accent:#60a5fa;--warn:#fbbf24}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+main{max-width:880px;margin:0 auto;padding:32px 18px 64px}h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:0 0 8px}h2{margin-top:40px}.sub,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+label{font-size:14px;color:var(--muted);display:block;margin-bottom:12px}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:17px;margin-top:4px}
+button{padding:10px 16px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.stat{font-size:27px;font-weight:800}
+table{width:100%;border-collapse:collapse;overflow-x:auto;display:block}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.notice{border-left:4px solid var(--warn);padding:10px 14px;background:var(--card);border-radius:8px}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}footer{color:var(--muted);font-size:14px;margin-top:48px}
+</style></head><body><main>
+<h1>2027 4대보험·월급 공제 비교 계산기</h1>
+<p class="sub">월 보수를 넣으면 2026년과 2027년 <b>근로자 부담 4대보험 공제액</b>이 얼마나 달라지는지 보여줍니다.</p>
+<p class="notice"><b>4대보험 공제 기준(소득세·지방소득세 제외)</b>입니다. 실제 급여명세서는 비과세 항목, 기준소득월액 상·하한, 정산 등에 따라 달라질 수 있습니다.</p>
+
+<section class="card" aria-label="계산 입력">
+<label>월 보수(원, 비과세 제외 기준을 직접 입력)<input id="salary" type="number" min="0" step="1000" value="3000000"></label>
+<label>2027년 고용보험 근로자 요율
+<select id="emp2027"><option value="0.01" selected>1.0% (2026.12.29 국무회의 의결 기준)</option><option value="0.009">0.9% (현행 유지 시 비교)</option></select></label>
+<p class="muted">참고선: 2027년 최저임금 시급 10,700원, 주 40시간·월 209시간 환산 2,236,300원(고용노동부고시 제2026-60호).</p>
+</section>
+
+<section class="grid">
+<div class="card"><div class="muted">2026년 월 공제 합계</div><div class="stat" id="total26">-</div></div>
+<div class="card"><div class="muted">2027년 월 공제 합계</div><div class="stat" id="total27">-</div></div>
+<div class="card"><div class="muted">월 증가액 / 연 증가액</div><div class="stat" id="diff">-</div><div class="muted" id="diffYear"></div></div>
+</section>
+
+<section class="card"><h2 style="margin-top:0">항목별 비교 (근로자 부담)</h2><div id="result"></div>
+<p><button id="copy" type="button">결과 요약 복사</button> <span class="muted" id="copied"></span></p></section>
+
+<h2>공식 근거·기준일</h2>
+<table><thead><tr><th>항목</th><th>2026년 근로자</th><th>2027년 근로자</th><th>근거·상태 (2026.12.30 확인)</th></tr></thead><tbody>
+<tr><td>국민연금</td><td>4.75%</td><td>5.0%</td><td>전체 9.5%→10.0%, 국민연금법 부칙 제4조</td></tr>
+<tr><td>건강보험</td><td>3.595%</td><td>3.595%</td><td>전체 7.19% 동결, 건강보험정책심의위원회 2026.9.8 의결</td></tr>
+<tr><td>장기요양보험</td><td>건강보험료의 13.14%</td><td>건강보험료의 13.90%</td><td>소득 대비 전체 0.9448%→0.9994%, 대통령령 제37003호(2026.12.29 공포)</td></tr>
+<tr><td>고용보험(실업급여)</td><td>0.9%</td><td>1.0% / 0.9% 토글</td><td>1.0%는 2026.12.29 국무회의 의결 기준, 최종 공포·적용은 급여명세서로 확인</td></tr>
+<tr><td>최저임금 참고선</td><td>시급 10,320원</td><td>시급 10,700원</td><td>월 209시간 환산 2,236,300원, 고용노동부고시 제2026-60호</td></tr>
+</tbody></table>
+<p class="muted">장기요양보험료 근로자 몫은 월 보수 × 3.595% × 해당 비율(13.14% 또는 13.90%)로 계산했습니다. 산재보험은 사업주 전액 부담이라 근로자 공제에서 제외했습니다.</p>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>왜 소득세가 빠져 있나요?</summary><p>소득세는 간이세액표와 부양가족 수 등에 따라 달라져, 이 계산기는 요율이 확정된 4대보험 차이만 분리해 보여줍니다. 실수령액 전체가 아닙니다.</p></details>
+<details><summary>입력한 월급이 서버로 전송되나요?</summary><p>아니요. 정적 페이지이며 계산은 브라우저 안에서만 이뤄집니다.</p></details>
+<details><summary>실제 공제액과 다를 수 있나요?</summary><p>네. 비과세 식대, 국민연금 기준소득월액 상·하한, 건강보험 보수월액, 연말·퇴직 정산 등에 따라 달라질 수 있습니다.</p></details>
+
+<h2>소개</h2><p>2027년 요율 변경으로 월급에서 얼마가 더 공제되는지 빠르게 확인하려고 만든 무료 계산기입니다.</p>
+<h2>개인정보처리방침</h2><p>이 페이지는 개인정보를 수집하지 않습니다. 입력값은 사용자의 브라우저에서만 처리되며 저장·전송되지 않습니다. 광고가 도입되면 쿠키 사용 여부와 함께 이 방침을 갱신합니다.</p>
+<footer>계산 결과는 참고용입니다. 최종 확인은 급여명세서와 각 공단·고용노동부 안내를 따르세요.</footer>
+</main><script>
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const salaryEl=document.getElementById('salary'),empEl=document.getElementById('emp2027');
+function calc(){
+ const s=Math.max(0,+salaryEl.value||0), emp27=+empEl.value;
+ const rows=[
+  ['국민연금',s*0.0475,s*0.05],
+  ['건강보험',s*0.03595,s*0.03595],
+  ['장기요양보험',s*0.03595*0.1314,s*0.03595*0.1390],
+  ['고용보험(실업급여)',s*0.009,s*emp27]
+ ];
+ const t26=rows.reduce((a,r)=>a+r[1],0),t27=rows.reduce((a,r)=>a+r[2],0),d=t27-t26;
+ document.getElementById('total26').textContent=won(t26);
+ document.getElementById('total27').textContent=won(t27);
+ document.getElementById('diff').textContent=(d>=0?'+':'')+won(d);
+ document.getElementById('diffYear').textContent='연 '+(d>=0?'+':'')+won(d*12);
+ document.getElementById('result').innerHTML='<table><thead><tr><th>항목</th><th>2026년</th><th>2027년</th><th>차이</th></tr></thead><tbody>'+
+  rows.map(r=>`<tr><td>${r[0]}</td><td>${won(r[1])}</td><td>${won(r[2])}</td><td>${r[2]-r[1]>=0?'+':''}${won(r[2]-r[1])}</td></tr>`).join('')+
+  `<tr><th>합계</th><th>${won(t26)}</th><th>${won(t27)}</th><th>${d>=0?'+':''}${won(d)}</th></tr></tbody></table>`;
+ window._summary=`월 보수 ${won(s)} 기준 4대보험 근로자 공제(소득세 제외): 2026년 ${won(t26)} → 2027년 ${won(t27)}, 월 ${d>=0?'+':''}${won(d)} (연 ${d>=0?'+':''}${won(d*12)}). 고용보험 2027년 요율 ${(emp27*100).toFixed(1)}% 적용.`;
+}
+salaryEl.addEventListener('input',calc);empEl.addEventListener('change',calc);calc();
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(window._summary);document.getElementById('copied').textContent='복사했어요.'}catch{document.getElementById('copied').textContent=window._summary}};
+</script></body></html>
