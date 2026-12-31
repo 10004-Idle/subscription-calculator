@@ -22,7 +22,7 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointe
 <section class="card" aria-label="계산 입력">
 <label>월 보수(원, 비과세 제외 기준을 직접 입력)<input id="salary" type="number" min="0" step="1000" value="3000000"></label>
 <label>2027년 고용보험 근로자 요율
-<select id="emp2027"><option value="0.01" selected>1.0% (2026.12.29 국무회의 의결 기준)</option><option value="0.009">0.9% (현행 유지 시 비교)</option></select></label>
+<select id="emp2027"><option value="0.01" selected>1.0% (대통령령 제37053호, 2026.12.31 공포·2027.1.1 시행)</option></select></label>
 <p class="muted">참고선: 2027년 최저임금 시급 10,700원, 주 40시간·월 209시간 환산 2,236,300원(고용노동부고시 제2026-60호).</p>
 </section>
 
@@ -36,11 +36,11 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointe
 <p><button id="copy" type="button">결과 요약 복사</button> <span class="muted" id="copied"></span></p></section>
 
 <h2>공식 근거·기준일</h2>
-<table><thead><tr><th>항목</th><th>2026년 근로자</th><th>2027년 근로자</th><th>근거·상태 (2026.12.30 확인)</th></tr></thead><tbody>
+<table><thead><tr><th>항목</th><th>2026년 근로자</th><th>2027년 근로자</th><th>근거·상태 (2027.1.1 확인)</th></tr></thead><tbody>
 <tr><td>국민연금</td><td>4.75%</td><td>5.0%</td><td>전체 9.5%→10.0%, 국민연금법 부칙 제4조</td></tr>
 <tr><td>건강보험</td><td>3.595%</td><td>3.595%</td><td>전체 7.19% 동결, 건강보험정책심의위원회 2026.9.8 의결</td></tr>
 <tr><td>장기요양보험</td><td>건강보험료의 13.14%</td><td>건강보험료의 13.90%</td><td>소득 대비 전체 0.9448%→0.9994%, 대통령령 제37003호(2026.12.29 공포)</td></tr>
-<tr><td>고용보험(실업급여)</td><td>0.9%</td><td>1.0% / 0.9% 토글</td><td>1.0%는 2026.12.29 국무회의 의결 기준, 최종 공포·적용은 급여명세서로 확인</td></tr>
+<tr><td>고용보험(실업급여)</td><td>0.9%</td><td>1.0%</td><td>실업급여 전체 1.8%→2.0%, 대통령령 제37053호(2026.12.31 공포, 2027.1.1 시행)</td></tr>
 <tr><td>최저임금 참고선</td><td>시급 10,320원</td><td>시급 10,700원</td><td>월 209시간 환산 2,236,300원, 고용노동부고시 제2026-60호</td></tr>
 </tbody></table>
 <p class="muted">장기요양보험료 근로자 몫은 월 보수 × 3.595% × 해당 비율(13.14% 또는 13.90%)로 계산했습니다. 산재보험은 사업주 전액 부담이라 근로자 공제에서 제외했습니다.</p>
